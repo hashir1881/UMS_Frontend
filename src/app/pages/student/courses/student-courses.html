@@ -1,0 +1,53 @@
+<div class="space-y-5">
+  <div>
+    <h1 class="text-xl font-bold text-brand-900">Register Courses</h1>
+    <p class="text-xs text-brand-900/50">Select between {{ min }} and {{ max }} courses for this semester</p>
+  </div>
+
+  @if (saved()) {
+    <div class="bg-emerald-50 text-emerald-700 text-sm rounded-lg px-4 py-2">Courses saved successfully!</div>
+  }
+
+  <div class="bg-white rounded-xl shadow-sm border border-brand-100 p-5">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-sm text-brand-900/70">
+        Selected: <b [class.text-red-600]="count > max">{{ count }}</b> / {{ max }}
+      </p>
+      <button
+        (click)="submit()"
+        [disabled]="!canSubmit"
+        class="px-5 h-10 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-brand-700"
+      >
+        Save Course Selection
+      </button>
+    </div>
+
+    @if (!canSubmit) {
+      <p class="text-xs text-amber-600 mb-3">You must select at least {{ min }} courses to save.</p>
+    }
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      @for (c of departmentCourses(); track c.id) {
+        <label
+          class="flex items-start gap-3 border rounded-lg p-3 cursor-pointer transition"
+          [class.border-brand-600]="isSelected(c.id)"
+          [class.bg-brand-50]="isSelected(c.id)"
+          [class.border-brand-100]="!isSelected(c.id)"
+        >
+          <input
+            type="checkbox"
+            [checked]="isSelected(c.id)"
+            (change)="toggle(c.id)"
+            class="mt-1 accent-brand-600"
+          />
+          <div>
+            <p class="font-medium text-brand-900 text-sm">{{ c.code }} — {{ c.title }}</p>
+            <p class="text-xs text-brand-900/50">Semester {{ c.semester }} · {{ c.creditHours }} credit hrs · Rs {{ c.fee }}</p>
+          </div>
+        </label>
+      } @empty {
+        <p class="text-sm text-brand-900/40 italic">No courses available for your department yet.</p>
+      }
+    </div>
+  </div>
+</div>

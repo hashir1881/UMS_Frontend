@@ -1,0 +1,93 @@
+<div class="space-y-5">
+  <div>
+    <h1 class="text-xl font-bold text-brand-900">Students</h1>
+    <p class="text-xs text-brand-900/50">Search, manage status, and view academic records</p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-brand-100 overflow-hidden">
+    <div class="p-4 border-b border-brand-100">
+      <input
+        type="text"
+        placeholder="Search by name, email, or phone..."
+        class="w-full max-w-sm border border-brand-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="divide-y divide-brand-50">
+      @for (s of filtered(); track s.id) {
+        <div>
+          <div class="flex items-center justify-between px-4 py-3 hover:bg-brand-50/50 cursor-pointer" (click)="toggleExpand(s.id)">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-sm font-semibold">
+                {{ s.name.charAt(0) }}
+              </div>
+              <div>
+                <p class="font-medium text-brand-900 text-sm">{{ s.name }}</p>
+                <p class="text-xs text-brand-900/50">{{ s.email }} · {{ s.phone }}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs px-2.5 py-1 rounded-full font-medium" [class]="statusBadgeClass(s.status)">{{ s.status }}</span>
+              <select
+                [value]="s.status"
+                (click)="$event.stopPropagation()"
+                (change)="changeStatus(s, $any($event.target).value)"
+                class="text-xs border border-brand-100 rounded-lg px-2 py-1.5"
+              >
+                @for (st of statuses; track st) {
+                  <option [value]="st">{{ st }}</option>
+                }
+              </select>
+              <button (click)="softDelete(s); $event.stopPropagation()" class="text-red-500 hover:text-red-700 text-sm" title="Soft delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <i class="fa-solid text-brand-900/40 text-xs" [class.fa-chevron-down]="expandedId() !== s.id" [class.fa-chevron-up]="expandedId() === s.id"></i>
+            </div>
+          </div>
+
+          @if (expandedId() === s.id) {
+            <div class="bg-brand-50/40 px-4 py-4 grid grid-cols-1 sm:grid-cols-4 gap-4 text-sm">
+              <div>
+                <p class="text-xs text-brand-900/50">Department</p>
+                <p class="font-medium text-brand-900">{{ departmentName(s.departmentId) }}</p>
+              </div>
+              <div>
+                <p class="text-xs text-brand-900/50">Semester</p>
+                <p class="font-medium text-brand-900">{{ s.semester }}</p>
+              </div>
+              <div>
+                <p class="text-xs text-brand-900/50">CGPA</p>
+                <p class="font-medium text-brand-900">{{ s.cgpa }}</p>
+              </div>
+              <div>
+                <p class="text-xs text-brand-900/50">Credit Hours Completed</p>
+                <p class="font-medium text-brand-900">{{ s.creditHoursCompleted }}</p>
+              </div>
+              <div class="sm:col-span-4">
+                <p class="text-xs text-brand-900/50 mb-1">Courses Taken</p>
+                @if (coursesFor(s).length) {
+                  <div class="flex flex-wrap gap-2">
+                    @for (c of coursesFor(s); track c.id) {
+                      <span class="text-xs bg-white border border-brand-100 rounded-full px-3 py-1 text-brand-900">{{ c.code }} — {{ c.title }}</span>
+                    }
+                  </div>
+                } @else {
+                  <p class="text-xs text-brand-900/40 italic">No courses taken yet</p>
+                }
+              </div>
+              @if (s.isTransfer) {
+                <div class="sm:col-span-4 text-xs text-brand-900/60">
+                  Transfer student from <b>{{ s.previousUniversity }}</b> (Roll No. {{ s.previousRollNumber }})
+                </div>
+              }
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="px-4 py-8 text-center text-brand-900/40 text-sm">No students found</p>
+      }
+    </div>
+  </div>
+</div>

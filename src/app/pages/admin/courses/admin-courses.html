@@ -1,0 +1,92 @@
+<div class="space-y-5">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-bold text-brand-900">Courses</h1>
+      <p class="text-xs text-brand-900/50">Manage course catalog</p>
+    </div>
+    <button (click)="openAdd()" class="px-4 h-10 rounded-lg bg-brand-600 text-white text-sm font-semibold flex items-center gap-2 hover:bg-brand-700">
+      <i class="fa-solid fa-plus"></i> Add Course
+    </button>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-brand-100 overflow-hidden overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-brand-600 text-white text-xs uppercase">
+        <tr>
+          <th class="px-4 py-3 text-left">Code</th>
+          <th class="px-4 py-3 text-left">Title</th>
+          <th class="px-4 py-3 text-left">Department</th>
+          <th class="px-4 py-3 text-left">Semester</th>
+          <th class="px-4 py-3 text-left">Credit Hrs</th>
+          <th class="px-4 py-3 text-left">Fee</th>
+          <th class="px-4 py-3 text-left">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of courses(); track c.id) {
+          <tr class="border-b border-brand-50 hover:bg-brand-50/40">
+            <td class="px-4 py-3 font-medium text-brand-900">{{ c.code }}</td>
+            <td class="px-4 py-3 text-brand-900/70">{{ c.title }}</td>
+            <td class="px-4 py-3 text-brand-900/70">{{ departmentName(c.departmentId) }}</td>
+            <td class="px-4 py-3 text-brand-900/70">{{ c.semester }}</td>
+            <td class="px-4 py-3 text-brand-900/70">{{ c.creditHours }}</td>
+            <td class="px-4 py-3 text-brand-900/70">Rs {{ c.fee | number }}</td>
+            <td class="px-4 py-3">
+              <div class="flex gap-3 text-brand-600">
+                <button (click)="openEdit(c)"><i class="fa-solid fa-pen"></i></button>
+                <button (click)="remove(c)" class="text-red-500"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if (modalOpen()) {
+  <div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4" (click)="close()">
+    <div class="bg-white rounded-xl shadow-xl w-full max-w-lg p-6" (click)="$event.stopPropagation()">
+      <h2 class="font-semibold text-brand-900 mb-4">{{ editingId() ? 'Edit Course' : 'Add Course' }}</h2>
+      <form (ngSubmit)="submit()" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="text-xs font-semibold text-brand-900/60">
+          Code
+          <input required [ngModel]="form().code" (ngModelChange)="form.update(f => ({...f, code: $event}))" name="code"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="text-xs font-semibold text-brand-900/60">
+          Title
+          <input required [ngModel]="form().title" (ngModelChange)="form.update(f => ({...f, title: $event}))" name="title"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="text-xs font-semibold text-brand-900/60">
+          Department
+          <select required [ngModel]="form().departmentId" (ngModelChange)="form.update(f => ({...f, departmentId: +$event}))" name="departmentId"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm">
+            @for (d of departments(); track d.id) {
+              <option [value]="d.id">{{ d.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="text-xs font-semibold text-brand-900/60">
+          Semester
+          <input required type="number" min="1" max="8" [ngModel]="form().semester" (ngModelChange)="form.update(f => ({...f, semester: +$event}))" name="semester"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="text-xs font-semibold text-brand-900/60">
+          Credit Hours
+          <input required type="number" min="1" max="6" [ngModel]="form().creditHours" (ngModelChange)="form.update(f => ({...f, creditHours: +$event}))" name="creditHours"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <label class="text-xs font-semibold text-brand-900/60">
+          Fee (Rs)
+          <input required type="number" min="0" [ngModel]="form().fee" (ngModelChange)="form.update(f => ({...f, fee: +$event}))" name="fee"
+            class="mt-1 w-full border border-brand-100 rounded-lg px-3 py-2 text-sm" />
+        </label>
+        <div class="col-span-1 sm:col-span-2">
+          <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg py-2.5 text-sm">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

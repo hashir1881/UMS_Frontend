@@ -1,0 +1,78 @@
+<div class="min-h-screen flex items-center justify-center bg-brand-800 p-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-8">
+    @if (!session.pendingApplicant()) {
+      <div class="text-center space-y-4">
+        <p class="text-brand-900">No pending application found.</p>
+        <button (click)="backToRegister()" class="text-brand-600 font-semibold hover:text-brand-800">Go to Registration</button>
+      </div>
+    } @else if (finalResult() === 'fail-final') {
+      <div class="text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+        <h2 class="text-lg font-bold text-brand-900">Admission Not Granted</h2>
+        <p class="text-2xl font-bold text-brand-900">{{ score() }}/{{ questions().length }} marks ({{ scorePercent() }}%)</p>
+        <p class="text-sm text-brand-900/60">
+          You scored below 50% on both attempts, so unfortunately admission cannot be
+          offered at this time.
+        </p>
+        <button (click)="backToRegister()" class="text-brand-600 font-semibold hover:text-brand-800">Back to Registration</button>
+      </div>
+    } @else if (submitted() && !passed() && finalResult() === null) {
+      <div class="text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-rotate-right"></i>
+        </div>
+        <h2 class="text-lg font-bold text-brand-900">You scored {{ score() }}/{{ questions().length }} marks</h2>
+        <p class="text-2xl font-bold text-brand-900">{{ scorePercent() }}%</p>
+        <p class="text-sm text-brand-900/60">That's below the 50% pass mark. You have <b>1 more attempt</b>.</p>
+        <button (click)="retry()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg px-6 py-2.5 text-sm">
+          Retry Test
+        </button>
+      </div>
+    } @else if (finalResult() === 'pass') {
+      <div class="text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 class="text-lg font-bold text-brand-900">Congratulations! You passed the admission test</h2>
+        <p class="text-2xl font-bold text-brand-900">{{ score() }}/{{ questions().length }} marks ({{ scorePercent() }}%)</p>
+        <p class="text-sm text-brand-900/60">
+          {{ submitting() ? 'Creating your student account...' : 'Redirecting to your dashboard...' }}
+        </p>
+      </div>
+    } @else {
+      <div>
+        <div class="mb-6">
+          <h1 class="text-xl font-bold text-brand-900">Admission Test</h1>
+          <p class="text-sm text-brand-900/50">Answer all 5 questions. You need 50% to pass.</p>
+          @if (session.attemptNumber() > 0) {
+            <p class="text-xs text-amber-600 mt-1 font-medium">This is your final attempt.</p>
+          }
+        </div>
+
+        <div class="space-y-5">
+          @for (q of questions(); track q.id; let i = $index) {
+            <div class="border border-brand-100 rounded-lg p-4">
+              <p class="font-medium text-brand-900 mb-3">{{ i + 1 }}. {{ q.text }}</p>
+              <div class="space-y-2">
+                @for (opt of q.options; track $index; let oi = $index) {
+                  <label class="flex items-center gap-2 text-sm text-brand-900/80 cursor-pointer">
+                    <input type="radio" [name]="'q' + q.id" [checked]="answers()[q.id] === oi"
+                      (change)="selectAnswer(q.id, oi)" class="accent-brand-600" />
+                    {{ opt }}
+                  </label>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <button (click)="submitTest()"
+          class="mt-6 w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg py-2.5 text-sm">
+          Submit Test
+        </button>
+      </div>
+    }
+  </div>
+</div>

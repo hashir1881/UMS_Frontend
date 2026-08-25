@@ -1,0 +1,15 @@
+<header class="h-16 bg-white border-b border-brand-100 flex items-center justify-between px-6">
+  <h1 class="font-semibold text-brand-900">{{ title() }}</h1>
+  <div class="flex items-center gap-3">
+    <div class="text-right">
+      <p class="text-sm font-medium text-brand-900">{{ userName() }}</p>
+      <p class="text-xs text-brand-900/50">{{ userRole() }}</p>
+    </div>
+    <div class="w-9 h-9 rounded-full bg-brand-600 text-white flex items-center justify-center text-sm font-semibold">
+      {{ userName().charAt(0) }}
+    </div>
+    <button (click)="signOut.emit()" class="text-brand-600 hover:text-brand-800 text-sm ml-2" title="Sign out">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </button>
+  </div>
+</header>

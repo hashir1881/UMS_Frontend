@@ -1,0 +1,24 @@
+<main class="min-h-screen flex items-center justify-center bg-brand-800 p-4">
+  <section class="w-full max-w-lg rounded-2xl bg-white p-8 text-center shadow-xl sm:p-12">
+    <div class="mx-auto mb-6 flex h-20 w-20 animate-bounce items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+      <i class="fa-solid fa-check text-3xl"></i>
+    </div>
+    <p class="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">Admission test passed</p>
+    <h1 class="text-3xl font-bold text-brand-900">Congratulations!</h1>
+    <p class="mt-4 text-brand-900/60">You have successfully passed the admission test.</p>
+    <div class="my-8 grid grid-cols-2 gap-4">
+      <div class="rounded-xl bg-brand-50 p-4">
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-900/50">Marks</p>
+        <p class="mt-1 text-2xl font-bold text-brand-900">{{ marks }}</p>
+      </div>
+      <div class="rounded-xl bg-brand-50 p-4">
+        <p class="text-xs font-semibold uppercase tracking-wide text-brand-900/50">Percentage</p>
+        <p class="mt-1 text-2xl font-bold text-brand-900">{{ percentage }}%</p>
+      </div>
+    </div>
+    <p class="text-sm text-brand-900/55">Your account is ready. Redirecting you to login...</p>
+    <button type="button" (click)="router.navigateByUrl('/login')" class="mt-6 rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+      Continue to Login
+    </button>
+  </section>
+</main>

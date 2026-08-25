@@ -1,0 +1,54 @@
+<div class="space-y-6">
+  @if (currentStudent(); as s) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <app-stat-card label="Semester" [value]="s.semester" icon="fa-solid fa-calendar" iconBg="bg-brand-600" />
+      <app-stat-card label="CGPA" [value]="s.cgpa" icon="fa-solid fa-star" iconBg="bg-amber-600" />
+      <app-stat-card label="Credit Hours" [value]="s.creditHoursCompleted" icon="fa-solid fa-graduation-cap" iconBg="bg-emerald-600" />
+      <app-stat-card label="Total Fee (enrolled)" [value]="'Rs ' + totalFee()" icon="fa-solid fa-money-bill" iconBg="bg-brand-800" />
+    </div>
+
+    <div class="metrics-panel border border-brand-100 shadow-sm">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-brand-100 px-5 py-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-500">Academic pulse</p>
+          <h3 class="font-semibold text-brand-900">Course performance</h3>
+        </div>
+        <div class="text-right">
+          <p class="text-3xl font-bold text-brand-700">{{ averageMarks() }}%</p>
+          <p class="text-xs text-brand-900/55">average marks</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-8 p-5 lg:grid-cols-[1.4fr_0.8fr]">
+        <section aria-labelledby="course-performance-title">
+          <div class="mb-5 flex items-center justify-between">
+            <h4 id="course-performance-title" class="text-sm font-semibold text-brand-900">Marks by course</h4>
+            <span class="text-xs text-brand-900/50">out of 100</span>
+          </div>
+          @if (coursePerformance().length) {
+            <div class="space-y-4" role="img" aria-label="Animated bar graph showing marks by course">
+              @for (course of coursePerformance(); track course.id) {
+                <div class="metric-row">
+                  <div class="flex items-center justify-between gap-3 text-xs font-medium text-brand-900">
+                    <span class="min-w-0 truncate"><strong>{{ course.code }}</strong> · {{ course.creditHours }} credit hours</span>
+                    <span class="shrink-0">{{ course.marks !== undefined ? course.marks + '/100' : 'Pending' }}</span>
+                  </div>
+                  <div class="metric-track"><div class="metric-bar" [style.width.%]="course.markPercentage"></div></div>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-sm italic text-brand-900/50">No courses registered yet.</p>
+          }
+        </section>
+        <section class="metric-summary" aria-label="Academic summary">
+          <div class="metric-summary-item"><span class="metric-icon bg-brand-100 text-brand-700"><i class="fa-solid fa-star" aria-hidden="true"></i></span><div><strong>{{ s.cgpa.toFixed(2) }} / 4.00</strong><span>total CGPA</span></div></div>
+          <div class="metric-summary-item"><span class="metric-icon bg-emerald-100 text-emerald-700"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><strong>{{ s.creditHoursCompleted }}</strong><span>credit hours earned</span></div></div>
+          <div class="metric-summary-item"><span class="metric-icon bg-amber-100 text-amber-700"><i class="fa-solid fa-calendar" aria-hidden="true"></i></span><div><strong>{{ s.semester }}</strong><span>current semester</span></div></div>
+        </section>
+      </div>
+    </div>
+  }
+   <!-- @else {
+    <p class="text-brand-900/50 text-sm">Loading your dashboard...</p>
+  } -->
+</div>

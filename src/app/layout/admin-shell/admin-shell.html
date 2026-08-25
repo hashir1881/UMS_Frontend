@@ -1,0 +1,28 @@
+<div class="flex min-h-screen bg-brand-50/40">
+  <aside class="w-64 shrink-0 bg-brand-800 text-white min-h-screen flex flex-col">
+    <div class="flex items-center gap-2 px-5 py-5 border-b border-white/10">
+      <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center font-bold">U</div>
+      <span class="font-semibold text-lg tracking-wide">Admin Panel</span>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 text-sm font-medium">
+      <a routerLink="/admin/dashboard" routerLinkActive="bg-white/15" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 transition">
+        <i class="fa-solid fa-gauge w-4"></i> Dashboard
+      </a>
+      <a routerLink="/admin/students" routerLinkActive="bg-white/15" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 transition">
+        <i class="fa-solid fa-user-graduate w-4"></i> Students
+      </a>
+      <a routerLink="/admin/courses" routerLinkActive="bg-white/15" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 transition">
+        <i class="fa-solid fa-book w-4"></i> Courses
+      </a>
+      <a routerLink="/admin/departments" routerLinkActive="bg-white/15" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 transition">
+        <i class="fa-solid fa-building-columns w-4"></i> Departments
+      </a>
+    </nav>
+  </aside>
+  <div class="flex-1 flex flex-col min-w-0">
+    <app-topbar title="University Admin" userName="Dr. Farhan Malik" userRole="Registrar / Admin" (signOut)="onSignOut()" />
+    <main class="flex-1 p-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>
